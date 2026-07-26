@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Information System</title>
+    <meta
+      name="description"
+      content="Search any city and get real-time weather using the OpenWeatherMap API."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- App header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">☀️</span>
+        <h1>Weather Information System</h1>
+      </div>
+      <p class="tagline">Real-time weather for any city in the world</p>
+    </header>
+
+    <main class="container">
+      <!-- Search form -->
+      <form id="search-form" class="search-form" autocomplete="off">
+        <input
+          type="text"
+          id="city-input"
+          class="city-input"
+          placeholder="Enter a city name (e.g. London)"
+          aria-label="City name"
+        />
+        <button type="submit" id="search-button" class="search-button">Search</button>
+      </form>
+
+      <!-- Loading state (spinner + text) -->
+      <div id="loading" class="loading hidden" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Fetching latest weather...</span>
+      </div>
+
+      <!-- Error / empty state message -->
+      <div id="status-message" class="status-message hidden" role="alert" aria-live="assertive">
+        <span class="status-icon" aria-hidden="true">⚠️</span>
+        <div>
+          <p id="status-title" class="status-title">Something went wrong</p>
+          <p id="status-detail" class="status-detail"></p>
+          <button type="button" id="retry-button" class="retry-button hidden">Try again</button>
+        </div>
+      </div>
+
+      <!-- Weather info card -->
+      <section id="weather-card" class="weather-card hidden" aria-live="polite">
+        <div class="card-header">
+          <div>
+            <h2 id="city-name">--</h2>
+            <p id="condition-desc" class="condition-desc">--</p>
+          </div>
+          <img id="weather-icon" class="weather-icon" alt="Weather icon" />
+        </div>
+
+        <div class="temperature">
+          <span id="temperature">--</span>°C
+        </div>
+        <p class="feels-like">Feels like <span id="feels-like">--</span>°C</p>
+
+        <div class="details-grid">
+          <div class="detail">
+            <span class="detail-label">Humidity</span>
+            <span id="humidity" class="detail-value">--</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Wind Speed</span>
+            <span id="wind-speed" class="detail-value">--</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Pressure</span>
+            <span id="pressure" class="detail-value">--</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Visibility</span>
+            <span id="visibility" class="detail-value">--</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Powered by OpenWeatherMap API</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
